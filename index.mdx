@@ -1,97 +1,69 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Effect Language Service (tsgo)"
+description: "TypeScript-Go enhanced with the Effect LSP experience — diagnostics, quick fixes, refactors, and completions for Effect-TS."
 ---
 
-## Setting up
-
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Install and configure the Effect Language Service in minutes.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Editor Setup" icon="code" href="/editor-setup">
+    Configure VS Code, Neovim, and other editors to use tsgo.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Diagnostics" icon="triangle-exclamation" href="/diagnostics/overview">
+    Explore all Effect-specific diagnostics and their severities.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Refactors" icon="wand-magic-sparkles" href="/features/refactors">
+    Code actions to convert async/await, compose layers, and more.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What is Effect Language Service (tsgo)?
 
-Everything you need to create world-class documentation.
+`@effect/tsgo` is a **superset of [TypeScript-Go](https://github.com/nicolo-ribaudo/TypeScript-Go)** — the high-performance Go-based TypeScript compiler — augmented with the full Effect Language Service. It ships as a single binary that replaces your editor's TypeScript language server and adds:
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+- **50+ diagnostics** catching Effect-specific correctness issues, anti-patterns, and style violations
+- **Quick fixes** to automatically resolve many of those diagnostics in one keystroke
+- **Code refactors** to convert async/await to Effect generators, compose layers, generate schemas, and more
+- **Smart completions** for `Effect.gen`, Schema classes, Service/Tag constructors, and directives
+- **Layer graph visualization** — hover over any `Layer` to see a Mermaid dependency diagram
 
-## Need inspiration?
+<Note>
+  `@effect/tsgo` is currently in **Alpha**. Expect breaking changes between releases and some missing features compared to the previous TypeScript-based version.
+</Note>
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+## How it works
+
+`@effect/tsgo` embeds a pinned version of `typescript-go` with a minimal patch set, then adds the Effect language service layer on top. Your editor talks to `effect-tsgo` as a standard TypeScript language server — you get all the speed of the Go compiler plus Effect-specific intelligence.
+
+<Info>
+  Use `effect-tsgo` **instead of** `tsgo`, not alongside it. Running both in parallel produces duplicate diagnostics and degrades editor performance.
+</Info>
+
+## Supported Effect versions
+
+<CardGroup cols={2}>
+  <Card title="Effect V4 (smol)" icon="star">
+    Primary target. All diagnostics and refactors fully supported.
+  </Card>
+  <Card title="Effect V3" icon="check">
+    Supported for most diagnostics. Some V4-only rules are skipped automatically.
+  </Card>
+</CardGroup>
+
+## Get started
+
+<Steps>
+  <Step title="Run the setup wizard">
+    ```bash
+    npx @effect/tsgo setup
+    ```
+    The interactive wizard installs `@effect/tsgo`, configures your `tsconfig.json` plugin, and guides you through editor setup.
+  </Step>
+  <Step title="Configure your editor">
+    Point your editor's TypeScript language server at the `effect-tsgo` binary. See the [Editor Setup](/editor-setup) guide for step-by-step instructions.
+  </Step>
+  <Step title="Start coding with Effect">
+    Open any `.ts` file that uses Effect. You'll immediately see diagnostics, quick fixes, and completions powered by the Effect Language Service.
+  </Step>
+</Steps>

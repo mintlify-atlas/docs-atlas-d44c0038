@@ -1,0 +1,84 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Effect Language Service (tsgo)",
+  "projectDescription": "A TypeScript-Go-based language server that adds Effect-TS diagnostics, quick fixes, refactors, and completions to your editor via the @effect/tsgo package.",
+  "theme": "palm",
+  "primaryColor": "#6B46C1",
+  "lightColor": "#EDE9FE",
+  "darkColor": "#4C1D95",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "editor-setup"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/plugin-options",
+              "configuration/diagnostic-severity",
+              "configuration/cli-commands"
+            ]
+          },
+          {
+            "group": "Diagnostics",
+            "pages": [
+              "diagnostics/overview",
+              "diagnostics/correctness",
+              "diagnostics/anti-patterns",
+              "diagnostics/effect-native",
+              "diagnostics/style"
+            ]
+          },
+          {
+            "group": "Refactors & Completions",
+            "pages": [
+              "features/refactors",
+              "features/completions",
+              "features/layer-graph"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/migrating-from-v3",
+              "guides/version-pinning",
+              "guides/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Effect-TS diagnostics for correctness, anti-patterns, Effect-native APIs, and style",
+    "Quick fixes and auto-fix support for many diagnostics",
+    "Code refactors including async/await to Effect.gen, Layer magic composition, and Schema generation",
+    "Smart completions for Effect.gen, Schema classes, Service/Tag constructors",
+    "Layer graph visualization via Mermaid on hover",
+    "Interactive CLI setup and configuration via npx @effect/tsgo setup",
+    "Superset of TypeScript-Go — includes all standard tsgo features plus Effect-specific tooling",
+    "Support for both Effect V3 and Effect V4 (smol)"
+  ],
+  "publicApiSurface": [
+    "npx @effect/tsgo setup",
+    "npx @effect/tsgo config",
+    "npx @effect/tsgo patch",
+    "npx @effect/tsgo unpatch",
+    "npx @effect/tsgo get-exe-path",
+    "@effect/language-service tsconfig plugin",
+    "diagnosticSeverity plugin option",
+    "keyPatterns plugin option",
+    "mermaidProvider plugin option",
+    "layerGraphFollowDepth plugin option",
+    "effectFn plugin option",
+    "namespaceImportPackages / barrelImportPackages plugin options"
+  ]
+}
